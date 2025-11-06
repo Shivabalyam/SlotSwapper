@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "SlotSwapper API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/auth/signup", "host": ["{{baseUrl}}"], "path": ["api","auth","signup"] },
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"pass123\"\n}" }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api","auth","login"] },
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"pass123\"\n}" }
+      }
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/events", "host": ["{{baseUrl}}"], "path": ["api","events"] },
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Meeting\",\n  \"startTime\": \"2025-11-10T10:00:00Z\",\n  \"endTime\": \"2025-11-10T11:00:00Z\",\n  \"status\": \"SWAPPABLE\"\n}" }
+      }
+    },
+    {
+      "name": "My Events",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/events/me", "host": ["{{baseUrl}}"], "path": ["api","events","me"] }
+      }
+    },
+    {
+      "name": "Swappable Slots",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/swappable-slots", "host": ["{{baseUrl}}"], "path": ["api","swappable-slots"] }
+      }
+    },
+    {
+      "name": "Create Swap Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/swap-request", "host": ["{{baseUrl}}"], "path": ["api","swap-request"] },
+        "body": { "mode": "raw", "raw": "{\n  \"mySlotId\": \"\",\n  \"theirSlotId\": \"\"\n}" }
+      }
+    },
+    {
+      "name": "Get Requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/requests", "host": ["{{baseUrl}}"], "path": ["api","requests"] }
+      }
+    },
+    {
+      "name": "Respond to Swap",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/swap-response/:requestId", "host": ["{{baseUrl}}"], "path": ["api","swap-response",":requestId"] },
+        "body": { "mode": "raw", "raw": "{\n  \"accept\": true\n}" }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "token", "value": "" }
+  ]
+}
+
+
